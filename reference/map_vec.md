@@ -124,32 +124,32 @@ z        <- sample(5)
 names(z) <- fruits
 
 map_vec(x, ~ . ^ 2)
-#> [1]  1 16  4 25  9
+#> [1]  9  1 16  4 25
 map_vec(fruits, paste0, "s")
 #> [1] "apples"      "bananas"     "cantaloupes" "durians"     "eggplants"  
 
 map2_vec(x, y, ~ .x + .y)
-#> [1] 3 7 7 6 7
+#> [1] 5 6 7 3 9
 map2_vec(fruits, desserts, paste)
 #> [1] "apple bread"        "banana cake"        "cantaloupe cupcake"
 #> [4] "durian muffin"      "eggplant streudel" 
 
 pmap_vec(list(x, y, z), sum)
-#> [1]  5  8 11 11 10
+#> [1]  7  9  8  8 13
 pmap_vec(list(x, fruits, desserts), paste)
-#> [1] "1 apple bread"        "4 banana cake"        "2 cantaloupe cupcake"
-#> [4] "5 durian muffin"      "3 eggplant streudel" 
+#> [1] "3 apple bread"        "1 banana cake"        "4 cantaloupe cupcake"
+#> [4] "2 durian muffin"      "5 eggplant streudel" 
 
 imap_vec(x, ~ .x + .y)
-#> [1] 2 6 5 9 8
+#> [1]  4  3  7  6 10
 imap_vec(x, ~ paste0(.y, ": ", .x))
-#> [1] "1: 1" "2: 4" "3: 2" "4: 5" "5: 3"
+#> [1] "1: 3" "2: 1" "3: 4" "4: 2" "5: 5"
 imap_vec(z, paste)
 #>          apple         banana     cantaloupe         durian       eggplant 
-#>      "2 apple"     "1 banana" "4 cantaloupe"     "5 durian"   "3 eggplant" 
+#>      "2 apple"     "3 banana" "1 cantaloupe"     "5 durian"   "4 eggplant" 
 
 xmap_vec(list(x, y), ~ .x * .y)
-#>  [1]  2  8  4 10  6  3 12  6 15  9  5 20 10 25 15  1  4  2  5  3  4 16  8 20 12
+#>  [1]  6  2  8  4 10 15  5 20 10 25  9  3 12  6 15  3  1  4  2  5 12  4 16  8 20
 xmap_vec(list(fruits, desserts), paste)
 #>  [1] "apple bread"         "banana bread"        "cantaloupe bread"   
 #>  [4] "durian bread"        "eggplant bread"      "apple cake"         

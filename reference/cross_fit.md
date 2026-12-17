@@ -122,9 +122,6 @@ apply any function to combinations of inputs.
 
 ``` r
 cross_fit(mtcars, mpg ~ wt, cyl)
-#> Warning: `lift()` was deprecated in purrr 1.0.0.
-#> ℹ The deprecated feature was likely used in the crossmap package.
-#>   Please report the issue at <https://github.com/rossellhayes/crossmap/issues>.
 #> # A tibble: 6 × 19
 #>   model   cyl term  estimate std.error statistic p.value r.squared adj.r.squared
 #>   <chr> <dbl> <chr>    <dbl>     <dbl>     <dbl>   <dbl>     <dbl>         <dbl>
@@ -179,7 +176,7 @@ cross_fit(mtcars, list(wt = mpg ~ wt, hp = mpg ~ hp), cyl)
 cross_fit(mtcars, list(mpg ~ wt, mpg ~ hp), c(cyl, vs))
 #> Warning: There were 4 warnings in `dplyr::reframe()`.
 #> The first warning was:
-#> ℹ In argument: `tidy(...)`.
+#> ℹ In argument: `do.call(...)`.
 #> ℹ In row 8.
 #> Caused by warning in `summary.lm()`:
 #> ! essentially perfect fit: summary may be unreliable
@@ -230,6 +227,10 @@ cross_fit(mtcars, list(mpg ~ wt, mpg ~ hp), dplyr::starts_with("c"))
 #> #   deviance <dbl>, df.residual <int>, nobs <int>
 
 cross_fit(mtcars, list(hp = mpg ~ hp), cyl, weights = wt)
+#> Warning: Use of calls and expressions in purrr functions was deprecated in purrr 1.0.0.
+#> ℹ Please coerce explicitly with `as.list()`
+#> ℹ The deprecated feature was likely used in the purrr package.
+#>   Please report the issue at <https://github.com/tidyverse/purrr/issues>.
 #> # A tibble: 6 × 20
 #>   model weights   cyl term        estimate std.error statistic p.value r.squared
 #>   <chr> <chr>   <dbl> <chr>          <dbl>     <dbl>     <dbl>   <dbl>     <dbl>
@@ -268,7 +269,7 @@ cross_fit(
 )
 #> Warning: There were 4 warnings in `dplyr::reframe()`.
 #> The first warning was:
-#> ℹ In argument: `tidy(...)`.
+#> ℹ In argument: `do.call(...)`.
 #> ℹ In row 1.
 #> Caused by warning:
 #> ! glm.fit: fitted probabilities numerically 0 or 1 occurred
@@ -292,7 +293,7 @@ cross_fit(
 )
 #> Warning: There were 4 warnings in `dplyr::reframe()`.
 #> The first warning was:
-#> ℹ In argument: `tidy(...)`.
+#> ℹ In argument: `do.call(...)`.
 #> ℹ In row 1.
 #> Caused by warning:
 #> ! glm.fit: fitted probabilities numerically 0 or 1 occurred

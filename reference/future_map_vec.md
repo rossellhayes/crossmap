@@ -166,7 +166,7 @@ future_map_vec(x, ~ . ^ 2)
 #> ! `future_map_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
-#> [1] 16  1  4  9 25
+#> [1] 25  9 16  1  4
 future_map_vec(fruits, paste0, "s")
 #> ! `future_map_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
@@ -177,7 +177,7 @@ future_map2_vec(x, y, ~ .x + .y)
 #> ! `future_map2_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
-#> [1] 8 6 4 4 8
+#> [1] 9 5 5 4 7
 future_map2_vec(fruits, desserts, paste)
 #> ! `future_map2_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
@@ -189,30 +189,30 @@ future_pmap_vec(list(x, y, z), sum)
 #> ! `future_pmap_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
-#> [1] 11 11  5  6 12
+#> [1] 14  7  9  5 10
 future_pmap_vec(list(x, fruits, desserts), paste)
 #> ! `future_pmap_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
-#> [1] "4 apple bread"     "1 banana cake"     "2 carrot cupcake" 
-#> [4] "3 durian streudel" "5 eggplant muffin"
+#> [1] "5 apple bread"     "3 banana cake"     "4 carrot cupcake" 
+#> [4] "1 durian streudel" "2 eggplant muffin"
 
 future_imap_vec(x, ~ .x + .y)
 #> ! `future_imap_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
-#> [1]  5  3  5  7 10
+#> [1] 6 5 7 5 7
 future_imap_vec(x, ~ paste0(.y, ": ", .x))
 #> ! `future_imap_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
-#> [1] "1: 4" "2: 1" "3: 2" "4: 3" "5: 5"
+#> [1] "1: 5" "2: 3" "3: 4" "4: 1" "5: 2"
 future_imap_vec(z, paste)
 #> ! `future_imap_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
 #>        apple       banana       carrot       durian     eggplant 
-#>    "3 apple"   "5 banana"   "1 carrot"   "2 durian" "4 eggplant" 
+#>    "5 apple"   "2 banana"   "4 carrot"   "1 durian" "3 eggplant" 
 
 future_xmap_vec(list(x, y), ~ .x * .y)
 #> ! `future_xmap_vec()` is not set up to run background processes.
@@ -221,7 +221,7 @@ future_xmap_vec(list(x, y), ~ .x * .y)
 #> ! `future_xmap()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.
 #> ℹ Check ?future::plan() (`?future::plan()`) for more details.
-#>  [1] 16  4  8 12 20 20  5 10 15 25  8  2  4  6 10  4  1  2  3  5 12  3  6  9 15
+#>  [1] 20 12 16  4  8 10  6  8  2  4  5  3  4  1  2 15  9 12  3  6 25 15 20  5 10
 future_xmap_vec(list(fruits, desserts), paste)
 #> ! `future_xmap_vec()` is not set up to run background processes.
 #> • Try running `future::plan("multisession")`.

@@ -17,6 +17,7 @@ You can install the released version of **crossmap** from
 [CRAN](https://cran.r-project.org/package=crossmap) with:
 
 ``` r
+
 install.packages("crossmap")
 ```
 
@@ -24,6 +25,7 @@ or the development version from
 [GitHub](https://github.com/rossellhayes/crossmap) with:
 
 ``` r
+
 # install.packages("pak")
 pak::pkg_install("rossellhayes/crossmap")
 ```
@@ -36,6 +38,7 @@ applies a function to list elements pairwise,
 applies a function to all combinations of elements.
 
 ``` r
+
 pmap_chr(list(1:3, 1:3), ~ paste(.x, "*", .y, "=", .x * .y))
 #> [1] "1 * 1 = 1" "2 * 2 = 4" "3 * 3 = 9"
 xmap_chr(list(1:3, 1:3), ~ paste(.x, "*", .y, "=", .x * .y))
@@ -49,6 +52,7 @@ formats
 results into a matrix.
 
 ``` r
+
 xmap_mat(list(1:3, 1:6), prod)
 #>   1 2 3  4  5  6
 #> 1 1 2 3  4  5  6
@@ -63,6 +67,7 @@ versions of the
 functions.
 
 ``` r
+
 future::plan("multisession")
 future_xmap_chr(list(1:3, 1:3), ~ paste(.x, "*", .y, "=", .x * .y))
 #> [1] "1 * 1 = 1" "2 * 1 = 2" "3 * 1 = 3" "1 * 2 = 2" "2 * 2 = 4" "3 * 2 = 6"
@@ -74,6 +79,7 @@ is an easy wrapper for an important use of **crossmap**, crossing model
 specifications with different formulas, subsets, and weights.
 
 ``` r
+
 cross_fit(
   mtcars,
   formulas = list(hp = mpg ~ hp, drat = mpg ~ drat),
@@ -103,6 +109,7 @@ cross_fit(
 finds all combinations of elements from a set of lists.
 
 ``` r
+
 cross_list(number = 1:3, letter = letters[1:3])
 #> $number
 #> [1] 1 2 3 1 2 3 1 2 3
@@ -129,6 +136,7 @@ And
 finds all combinations of the rows of data frames.
 
 ``` r
+
 cross_join(
   tibble(
     color = c("red", "yellow", "orange"),
@@ -155,6 +163,7 @@ and variants automatically determine output types. This means you don’t
 have to worry about adding `_int()`, `_dbl()` or `_chr()`.
 
 ``` r
+
 map_vec(sample(5), ~ . ^ 2)
 #> [1] 25  9  4  1 16
 map_vec(c("apple", "banana", "cantaloupe"), paste0, "s")

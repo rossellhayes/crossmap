@@ -114,5 +114,5 @@ cross_fit_robust(mtcars, mpg ~ wt, cyl, clusters = list(NULL, am))
 #> 12 mpg ~ wt am           8 wt         -2.19     0.391     -5.60 9.61e-2    -6.19
 #> # ℹ 10 more variables: conf.high <dbl>, df <dbl>, outcome <chr>,
 #> #   r.squared <dbl>, adj.r.squared <dbl>, model.statistic <dbl>,
-#> #   model.p.value <dbl>, df.residual <dbl>, nobs <int>, se_type <chr>
+#> #   model.p.value <dbl>, df.residual <int>, nobs <int>, se_type <chr>
 ```

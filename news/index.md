@@ -1,6 +1,17 @@
 # Changelog
 
+## crossmap 0.5.1
+
+- Remove use of deprecated function
+  [`purrr::lift()`](https://purrr.tidyverse.org/reference/lift.html).
+- Replace deprecated use of `dplyr::full_join(by = character())` with
+  new
+  [`dplyr::cross_join()`](https://dplyr.tidyverse.org/reference/cross_join.html)
+  function.
+
 ## crossmap 0.5.0
+
+CRAN release: 2026-01-24
 
 - [`xmap_raw()`](https://pkg.rossellhayes.com/crossmap/reference/xmap.md)
   and

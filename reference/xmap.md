@@ -281,7 +281,7 @@ xmap(list(data = subsets, formula = formulas), lm)
 #> $`4`
 #> 
 #> Call:
-#> .f(formula = .l[[2L]][[i]], data = .l[[1L]][[i]])
+#> .f(formula = .l_2_i, data = .l_1_i)
 #> 
 #> Coefficients:
 #> (Intercept)           wt  
@@ -291,7 +291,7 @@ xmap(list(data = subsets, formula = formulas), lm)
 #> $`6`
 #> 
 #> Call:
-#> .f(formula = .l[[2L]][[i]], data = .l[[1L]][[i]])
+#> .f(formula = .l_2_i, data = .l_1_i)
 #> 
 #> Coefficients:
 #> (Intercept)           wt  
@@ -301,7 +301,7 @@ xmap(list(data = subsets, formula = formulas), lm)
 #> $`8`
 #> 
 #> Call:
-#> .f(formula = .l[[2L]][[i]], data = .l[[1L]][[i]])
+#> .f(formula = .l_2_i, data = .l_1_i)
 #> 
 #> Coefficients:
 #> (Intercept)           wt  
@@ -311,7 +311,7 @@ xmap(list(data = subsets, formula = formulas), lm)
 #> $`4`
 #> 
 #> Call:
-#> .f(formula = .l[[2L]][[i]], data = .l[[1L]][[i]])
+#> .f(formula = .l_2_i, data = .l_1_i)
 #> 
 #> Coefficients:
 #> (Intercept)           hp  
@@ -321,7 +321,7 @@ xmap(list(data = subsets, formula = formulas), lm)
 #> $`6`
 #> 
 #> Call:
-#> .f(formula = .l[[2L]][[i]], data = .l[[1L]][[i]])
+#> .f(formula = .l_2_i, data = .l_1_i)
 #> 
 #> Coefficients:
 #> (Intercept)           hp  
@@ -331,7 +331,7 @@ xmap(list(data = subsets, formula = formulas), lm)
 #> $`8`
 #> 
 #> Call:
-#> .f(formula = .l[[2L]][[i]], data = .l[[1L]][[i]])
+#> .f(formula = .l_2_i, data = .l_1_i)
 #> 
 #> Coefficients:
 #> (Intercept)           hp  

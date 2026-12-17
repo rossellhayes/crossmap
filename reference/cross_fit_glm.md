@@ -106,7 +106,7 @@ cross_fit_glm(
 )
 #> Warning: There were 2 warnings in `dplyr::reframe()`.
 #> The first warning was:
-#> ℹ In argument: `tidy(...)`.
+#> ℹ In argument: `do.call(...)`.
 #> ℹ In row 3.
 #> Caused by warning:
 #> ! glm.fit: fitted probabilities numerically 0 or 1 occurred
@@ -124,7 +124,7 @@ cross_fit_glm(
 #>  8 am ~ gear binomial logit        1 gear    18.8     3.21e+3  0.00585  9.95 e-1
 #>  9 am ~ cyl  gaussian identity     0 (Int…    2.54    5.65e-1  4.51     3.58 e-4
 #> 10 am ~ cyl  gaussian identity     0 cyl     -0.297   7.50e-2 -3.96     1.12 e-3
-#> 11 am ~ cyl  gaussian identity     1 (Int…    2.10    5.77e-1  3.64     3.38 e-3
+#> 11 am ~ cyl  gaussian identity     1 (Int…    2.1     5.77e-1  3.64     3.38 e-3
 #> 12 am ~ cyl  gaussian identity     1 cyl     -0.35    1.24e-1 -2.83     1.52 e-2
 #> 13 am ~ cyl  binomial logit        0 (Int…   79.7     1.52e+4  0.00526  9.96 e-1
 #> 14 am ~ cyl  binomial logit        0 cyl    -10.2     1.89e+3 -0.00538  9.96 e-1
