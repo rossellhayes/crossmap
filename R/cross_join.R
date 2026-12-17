@@ -48,5 +48,5 @@ cross_join <- function(..., copy = FALSE) {
 
   .x <- purrr::map2(.x, new_names, purrr::set_names)
 
-  purrr::reduce(.x, ~ dplyr::full_join(.x, .y, by = character(), copy = copy))
+  purrr::reduce(.x, function(.x, .y) dplyr::cross_join(.x, .y, copy = copy))
 }

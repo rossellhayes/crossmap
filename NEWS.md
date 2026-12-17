@@ -1,6 +1,7 @@
 # crossmap 0.5.1
 
 * Remove use of deprecated function `purrr::lift()`.
+* Replace deprecated use of `dplyr::full_join(by = character())` with new `dplyr::cross_join()` function.
 
 # crossmap 0.5.0
 
