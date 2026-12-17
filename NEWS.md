@@ -1,3 +1,7 @@
+# crossmap 0.5.1
+
+* Remove use of deprecated function `purrr::lift()`.
+
 # crossmap 0.5.0
 
 * `xmap_raw()` and `future_xmap_raw()` are now defunct to reflect the planned removal of `pmap_raw()` from the `purrr` package and `future_pmap_raw()` from the `furrr` package (#15).

@@ -43,9 +43,8 @@ cross_fit_internal <- function(
   } else {
     tidy <- rlang::as_function(tidy)
   }
-  tidy <- purrr::lift(tidy)
 
-  fn <- purrr::lift(rlang::as_function(fn))
+  fn <- rlang::as_function(fn)
   if (errors == "warn") {
     fn <- purrr::possibly(
       fn, fn(0 ~ 0 + .invalid_model, data = list(.invalid_model = 1))
@@ -54,19 +53,23 @@ cross_fit_internal <- function(
 
   result <- dplyr::reframe(
     data,
-    tidy(
-      list(
-        fn(
-          c(
-            list(formula = .formula, data = data),
-            if (!is.null(weights))  {list(weights  = unlist(data$.weight))},
-            if (!is.null(clusters)) {list(clusters = unlist(data$.cluster))},
-            if (!is.null(families)) {list(family   = .family)},
-            fn_args
+    do.call(
+      tidy,
+      c(
+        list(
+          do.call(
+            fn,
+            c(
+              list(formula = .formula, data = data),
+              if (!is.null(weights))  {list(weights  = unlist(data$.weight))},
+              if (!is.null(clusters)) {list(clusters = unlist(data$.cluster))},
+              if (!is.null(families)) {list(family   = .family)},
+              fn_args
+            )
           )
-        )
-      ),
-      !!!tidy_args
+        ),
+        tidy_args
+      )
     )
   )
 
