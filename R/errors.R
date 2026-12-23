@@ -77,39 +77,34 @@ require_furrr <- function() {
 }
 
 check_unparallelized <- function(fn = NULL) {
-  plan <- future::plan()
+  if (future::nbrOfWorkers() < 2) {
+    unparallelized_message <- c(
+      if (is.null(fn)) {
+        c("!" = "Your R session is not set up to run background processes.")
+      } else {
+        c("!" = "{.fun {fn}} is not set up to run background processes.")
+      },
+      "i" = "Check {.help [?future::plan()](future::plan)} for more details."
+    )
 
-  unparallelized_message <- c(
-    if (is.null(fn)) {
-      c("!" = "Your R session is not set up to run background processes.")
+    if (parallelly::availableCores() < 2) {
+      if (length(fn) == 1) {
+        base_fn <- gsub("future_", "", fn)
+
+        unparallelized_message <- append(
+          unparallelized_message,
+          c("i" = "You can use {.fun {base_fn}} to avoid this warning."),
+          after = 1
+        )
+      }
     } else {
-      c("!" = "{.fun {fn}} is not set up to run background processes.")
-    },
-    "i" = "Check {.help [?future::plan()](future::plan)} for more details."
-  )
-
-  if (parallelly::availableCores() < 2) {
-    if (length(fn) == 1) {
-      base_fn <- gsub("future_", "", fn)
-
       unparallelized_message <- append(
         unparallelized_message,
-        c("i" = "You can use {.fun {base_fn}} to avoid this warning."),
+        c("*" = 'Try running {.run future::plan("multisession")}.'),
         after = 1
       )
     }
 
     cli::cli_inform(unparallelized_message)
-  } else if (
-    inherits(plan, "uniprocess") ||
-    (inherits(plan, "multicore") && !parallelly::supportsMulticore())
-  ) {
-    cli::cli_inform(
-      append(
-        unparallelized_message,
-        c("*" = 'Try running {.run future::plan("multisession")}.'),
-        after = 1
-      )
-    )
   }
 }
